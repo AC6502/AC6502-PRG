@@ -10,7 +10,7 @@ A 6502 assembly language program template for the [AC6502](https://github.com/AC
 
 Programs for this system are loaded into RAM at `$0800` and executed from BASIC. Unlike cartridges (which replace ROM), programs run entirely in RAM alongside the BIOS — the Kernal, the BASIC interpreter, Wozmon and, on BIOS 1.x, the Monitor — all of which remain available.
 
-The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the 6502-PICOVDP](#building-for-the-6502-picovdp).
+The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-6502-picovdp).
 
 When the program works, [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a
@@ -95,7 +95,7 @@ jsr SidPlayNote
 @NoSound:
 ```
 
-## Building for the 6502-PICOVDP
+## Building for the AC6502-PICOVDP
 
 `make VDP=1` builds `Program-VDP.prg` with `6502-VDP.inc` instead of `6502.inc`. `Program.asm` picks the include with the `VDP` symbol, which the Makefile passes to ca65:
 
@@ -107,7 +107,7 @@ jsr SidPlayNote
 .endif
 ```
 
-Start from `6502-VDP.inc` when the program needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A program built that way needs an ACE converted to a 6502-PICOVDP, running BIOS 2.0 or later, and **does not run on a TMS9918A**. Its build checks `KernalVersion` at `Start` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND A 6502-PICOVDP` and returns to BASIC.
+Start from `6502-VDP.inc` when the program needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A program built that way needs an ACE converted to an AC6502-PICOVDP, running BIOS 2.0 or later, and **does not run on a TMS9918A**. Its build checks `KernalVersion` at `Start` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND AN AC6502-PICOVDP` and returns to BASIC.
 
 A program built with `6502.inc` that only calls the jump table needs no VDP build: it runs on 2.x as it is.
 
@@ -155,7 +155,7 @@ Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) a
 | Command | Description |
 |---------|-------------|
 | `make` | Build all targets (`.prg`, `.woz`, and CF image) |
-| `make VDP=1` | Build all targets for the 6502-PICOVDP / BIOS 2.x (`Program-VDP.*`) |
+| `make VDP=1` | Build all targets for the AC6502-PICOVDP / BIOS 2.x (`Program-VDP.*`) |
 | `make build` | Assemble only (`Program.prg`) |
 | `make view` | Display hexdump of the built program |
 | `make woz` | Create Wozmon-compatible file (`Program.woz`) |
@@ -230,7 +230,7 @@ three loaders had this problem.
 |------|---------|
 | `Program.asm` | Main source — BASIC stub, entry point, example code |
 | `6502.inc` | System include file for BIOS 1.x and the TMS9918A — Kernal jump table, hardware registers, constants |
-| `6502-VDP.inc` | System include file for BIOS 2.x and the 6502-PICOVDP (identical to AC6502-ASM's) |
+| `6502-VDP.inc` | System include file for BIOS 2.x and the AC6502-PICOVDP (identical to AC6502-ASM's) |
 | `6502.cfg` | Linker configuration — memory layout for RAM programs |
 | `Makefile` | Build system |
 
@@ -246,7 +246,7 @@ three loaders had this problem.
 
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
-- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
+- [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
 - [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a program without hardware (`make run`)
 - [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — the same idea for cartridge ROMs and banked Flash Carts
 - [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the same idea for a raw binary with no BASIC stub
